@@ -182,11 +182,18 @@
     var name = form.elements.name.value.trim(), email = form.elements.email.value.trim(), body = form.elements.message.value.trim();
     submitBtn.disabled = true; submitBtn.textContent = 'Sending…';
     status.textContent = ''; status.className = 'form-status';
-    // Delivered to the inbox through FormSubmit (no server needed). Falls back to the mail app if it can't be reached.
-    var data = new FormData();
-    [['name', name], ['email', email], ['message', body], ['_replyto', email], ['_subject', 'New portfolio message from ' + name], ['_template', 'table'], ['_captcha', 'false']]
-      .forEach(function (kv) { data.append(kv[0], kv[1]); });
-    fetch('https://formsubmit.co/ajax/' + D.profile.email, { method: 'POST', headers: { 'Accept': 'application/json' }, body: data
+    // Delivered straight to the inbox with no server: Web3Forms when an access key is set, otherwise FormSubmit.
+    var data = new FormData(), url;
+    if (D.profile.web3formsKey) {
+      url = 'https://api.web3forms.com/submit';
+      [['access_key', D.profile.web3formsKey], ['name', name], ['email', email], ['message', body], ['subject', 'New portfolio message from ' + name], ['from_name', 'Portfolio contact form'], ['replyto', email]]
+        .forEach(function (kv) { data.append(kv[0], kv[1]); });
+    } else {
+      url = 'https://formsubmit.co/ajax/' + D.profile.email;
+      [['name', name], ['email', email], ['message', body], ['_replyto', email], ['_subject', 'New portfolio message from ' + name], ['_template', 'table'], ['_captcha', 'false']]
+        .forEach(function (kv) { data.append(kv[0], kv[1]); });
+    }
+    fetch(url, { method: 'POST', headers: { 'Accept': 'application/json' }, body: data
     }).then(function (r) { return r.json(); }).then(function (res) {
       if (String(res.success) === 'true') {
         status.textContent = 'Thanks, ' + name + '! Your message was sent. I’ll reply to ' + email + ' soon.';
@@ -197,9 +204,10 @@
       } else {
         throw new Error(res.message || 'failed');
       }
-    }).catch(function () {
+    }).catch(function (err) {
+      if (window.console) console.error('Contact form error:', err);
       var local = location.protocol === 'file:';
-      showError((local ? 'Messages can only be sent from the live website, not from a file opened on your computer. ' : 'The message couldn’t be sent right now. ') +
+      showError((local ? 'Messages can only be sent from the live website, not from a file opened on your computer. ' : 'The message couldn’t be sent right now (' + esc((err && err.message) || 'network error') + '). ') +
         'You can <a href="' + mailLink(name, email, body) + '">email me directly</a> at ' + esc(D.profile.email) + '.');
     }).then(function () { submitBtn.disabled = false; submitBtn.textContent = 'Send message'; });
   });
