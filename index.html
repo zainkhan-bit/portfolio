@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Zain Khan · Portfolio</title>
+  <meta name="claude:search" content="A 3D developer portfolio styled like an engineering blueprint. As you scroll, each project appears as a glowing wireframe drawing that assembles itself into a solid 3D model, beside a card describing it, with about, education, skills and a contact form. Dark blue drafting paper, cyan lines and orange accents; also known as a Three.js or WebGL personal site.">
+  <meta name="description" content="Portfolio of Muhammad Zain Khan, software engineering student at Riphah International University building developer tools, SaaS platforms and AI products.">
+  <meta name="theme-color" content="#06142e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%2306142e%22/%3E%3Ctext x=%2216%22 y=%2221%22 font-family=%22monospace%22 font-size=%2214%22 font-weight=%22700%22 fill=%22%23ff6a2b%22 text-anchor=%22middle%22%3EZK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="paper" aria-hidden="true"></div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="crosshair" aria-hidden="true"><span></span></div>
+
+  <!-- ===== Navigation ===== -->
+  <nav class="nav" aria-label="Main">
+    <a href="#home" class="mark">ZAIN<span>.</span>KHAN</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><i></i><i></i></button>
+    <div class="nav-links" id="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="progress"><i></i></div>
+  </nav>
+
+  <main>
+    <!-- ===== Home ===== -->
+    <header class="hero" id="home" data-track="hero">
+      <div class="hero-copy">
+        <p class="eyebrow mono"><span class="dot"></span> Software Engineer · Islamabad, PK</p>
+        <h1><span class="line"><span>Muhammad Zain</span></span><span class="line outline"><span>Khan</span></span></h1>
+        <p class="lead mono"><span id="typed"></span><span class="caret"></span></p>
+        <p class="sub">Full-stack developer working across developer tooling, multi-tenant SaaS and applied AI. I like products that are honest about what they do and fast at doing it.</p>
+        <div class="cta">
+          <a class="btn solid" href="#projects">See my projects</a>
+          <a class="btn" href="#contact">Contact me</a>
+          <a class="btn" href="https://github.com/zainkhan-bit" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <a href="#about" class="scroll-cue mono">SCROLL TO BUILD <i></i></a>
+    </header>
+
+    <!-- ===== About ===== -->
+    <section class="about" id="about">
+      <div class="label mono reveal">§ 01 · About me</div>
+      <div class="about-grid">
+        <figure class="portrait reveal" id="portrait" title="Click to rebuild">
+          <div class="pp-stage">
+            <div class="pp-bg" aria-hidden="true">
+              <svg class="pp-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" /><circle cx="100" cy="100" r="78" class="dash" /></svg>
+            </div>
+            <img class="pp-lines" src="img/portrait-lines.webp" alt="" aria-hidden="true">
+            <img class="pp-photo" src="img/portrait.webp" alt="Portrait of Muhammad Zain Khan">
+            <img class="pp-ghost" src="img/portrait-lines.webp" alt="" aria-hidden="true">
+            <div class="pp-scan" aria-hidden="true"></div>
+          </div>
+          <span class="pp-corner tl"></span><span class="pp-corner tr"></span><span class="pp-corner bl"></span><span class="pp-corner br"></span>
+          <div class="pp-dim pp-dim-v mono" aria-hidden="true"><span>H 1:1</span></div>
+          <figcaption class="mono"><span>FIG. 00 · THE ENGINEER</span><span class="pp-pct">BUILD 0%</span></figcaption>
+        </figure>
+        <div class="about-text">
+          <div class="reveal">
+            <h2>Software engineering student who ships things people can actually use.</h2>
+            <p>I'm Muhammad Zain Khan, a software engineering student at Riphah International University in Islamabad. I also work in guest care at Cheezious, which keeps me close to real users and real pressure.</p>
+            <p>Most of my work sits where developer tooling, multi-tenant SaaS and applied AI meet: API contract checkers, architecture mappers, school ERPs and AI agent platforms. Every build on this page starts as a blueprint. Scroll and watch it become real.</p>
+          </div>
+          <div class="stats reveal">
+            <div class="stat"><b data-count="20">0</b><span class="mono">Public repos</span></div>
+            <div class="stat"><b data-count="6">0</b><span class="mono">Featured products</span></div>
+            <div class="stat"><b data-count="9">0</b><span class="mono">Languages</span></div>
+            <div class="stat"><b data-count="3">0</b><span class="mono">Live deployments</span></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-head reveal">Education</h3>
+      <div class="timeline reveal">
+        <article class="edu">
+          <div class="edu-dot"></div>
+          <div class="edu-meta mono">In progress · 5th semester</div>
+          <h4>BS Software Engineering</h4>
+          <p class="edu-school">Riphah International University, Islamabad</p>
+          <p>Coursework so far includes Object-Oriented Programming, Database Systems, Operating Systems, Mobile Application Development and Software Construction &amp; Development. Several projects on this page started as semester projects here.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section class="skills" id="skills">
+      <div class="label mono reveal">§ 02 · Skills</div>
+      <h2 class="reveal">Bill of materials</h2>
+      <p class="intro reveal">The languages, frameworks and tools my projects are built from. Tap a group to highlight it.</p>
+      <div class="bom reveal" id="skill-list"></div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section class="projects-head" id="projects">
+      <div class="label mono reveal">§ 03 · Projects</div>
+      <h2 class="reveal">Featured builds</h2>
+      <p class="intro reveal">Six assemblies. Each one is drawn as a blueprint first, then built as you scroll.</p>
+    </section>
+    <div id="featured"></div>
+
+    <section class="more">
+      <h3 class="sub-head reveal">More projects</h3>
+      <div class="filters reveal" role="tablist" aria-label="Filter projects">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="web">Web</button>
+        <button class="filter" data-filter="tools">Tools</button>
+        <button class="filter" data-filter="mobile">Mobile</button>
+        <button class="filter" data-filter="academic">Academic</button>
+      </div>
+      <div class="grid" id="more-grid"></div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="contact" id="contact">
+      <div class="label mono reveal">§ 04 · Contact</div>
+      <h2 class="big reveal">Have a blueprint?<br><span class="outline">Let's build it.</span></h2>
+      <div class="contact-grid">
+        <form class="form reveal" id="contact-form" novalidate>
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2">
+            <small class="err"></small>
+          </div>
+          <div class="field">
+            <label for="f-email">Your email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+            <small class="err"></small>
+          </div>
+          <div class="field">
+            <label for="f-msg">Message</label>
+            <textarea id="f-msg" name="message" rows="5" required minlength="10"></textarea>
+            <small class="err"></small>
+          </div>
+          <button class="btn solid" type="submit">Send message</button>
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="channels reveal">
+          <a href="https://www.linkedin.com/in/muhammad-zain-khan-251b58337/" target="_blank" rel="noopener" class="channel"><span class="mono">LinkedIn</span><b>muhammad-zain-khan</b><em>↗</em></a>
+          <a href="https://github.com/zainkhan-bit" target="_blank" rel="noopener" class="channel"><span class="mono">GitHub</span><b>zainkhan-bit</b><em>↗</em></a>
+          <a href="https://behance.net/zainkhan-bit" target="_blank" rel="noopener" class="channel"><span class="mono">Behance</span><b>zainkhan-bit</b><em>↗</em></a>
+          <a href="mailto:muhammadzainkhan009@gmail.com" class="channel"><span class="mono">Email</span><b>muhammadzainkhan009@gmail.com</b><em>↗</em></a>
+          <div class="channel"><span class="mono">Based in</span><b>Islamabad, Pakistan</b></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#home" class="mark">ZAIN<span>.</span>KHAN</a>
+        <p>Software engineer from Islamabad. Drafting developer tools, SaaS platforms and AI products, then building them for real.</p>
+        <p class="foot-status mono"><span class="dot"></span> Currently building ContractGuard 1.0</p>
+      </div>
+      <nav class="foot-col" aria-label="Footer">
+        <h5 class="mono">Navigate</h5>
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="foot-col" id="foot-projects">
+        <h5 class="mono">Featured</h5>
+      </div>
+      <div class="foot-col">
+        <h5 class="mono">Connect</h5>
+        <a href="https://www.linkedin.com/in/muhammad-zain-khan-251b58337/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/zainkhan-bit" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="mailto:muhammadzainkhan009@gmail.com">Email ↗</a>
+        <a href="https://behance.net/zainkhan-bit" target="_blank" rel="noopener">Behance ↗</a>
+        <a href="https://bsky.app/profile/zainkhan-bit" target="_blank" rel="noopener">Bluesky ↗</a>
+      </div>
+    </div>
+
+    <a href="#home" class="foot-name" aria-label="Back to top"><span data-text="ZAIN KHAN">ZAIN KHAN</span></a>
+
+    <div class="titleblock mono">
+      <div><small>DRAWN BY</small>Muhammad Zain Khan</div>
+      <div><small>PROJECT</small>Personal portfolio</div>
+      <div><small>MATERIAL</small>HTML · CSS · JS · Three.js</div>
+      <div><small>ISLAMABAD TIME</small><span id="pk-time">--:--</span></div>
+      <div><small>STATUS</small><b>BUILT ✓</b></div>
+    </div>
+    <div class="foot-bottom mono">
+      <span>© <span id="year">2026</span> Muhammad Zain Khan. Drafted and built in Islamabad.</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <a href="#home" class="to-top" aria-label="Back to top">↑</a>
+
+  <script src="js/lib/three.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/scene.js"></script>
+</body>
+</html>

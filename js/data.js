@@ -1,0 +1,104 @@
+/* Portfolio content. Edit this file to update text, links and projects. */
+window.PORTFOLIO = {
+  profile: {
+    name: 'Muhammad Zain Khan',
+    role: 'Software Engineer',
+    location: 'Islamabad, Pakistan',
+    tagline: 'I draft it, then I build it.',
+    email: 'muhammadzainkhan009@gmail.com', // contact form messages are delivered here
+    github: 'https://github.com/zainkhan-bit',
+    linkedin: 'https://www.linkedin.com/in/muhammad-zain-khan-251b58337/',
+    behance: 'https://behance.net/zainkhan-bit',
+    bluesky: 'https://bsky.app/profile/zainkhan-bit'
+  },
+
+  featured: [
+    {
+      id: 'contractguard', name: 'ContractGuard', kind: 'Developer tooling',
+      tagline: 'Catches breaking API changes before your clients do.',
+      points: [
+        'Compares two OpenAPI specs and classifies every change under a named compatibility perspective',
+        '83-rule catalog with honest uncertainty: breaking, potentially-breaking, non-breaking, undetermined',
+        'Root-cause grouping, so one shared-schema change is one finding, not fifty',
+        'Ships as a CLI, a GitHub Action and libraries, with console, Markdown, JSON and SARIF reports'
+      ],
+      stack: ['TypeScript', 'Node.js', 'OpenAPI', 'GitHub Actions', 'SARIF'],
+      links: [['Docs', 'https://zainkhan-bit.github.io/ContractGuard/'], ['Source', 'https://github.com/zainkhan-bit/ContractGuard']]
+    },
+    {
+      id: 'codemap', name: 'CodeMap', kind: 'Developer tooling',
+      tagline: 'See how your codebase is really wired, in one command.',
+      points: [
+        'Scans JS, TS and Python repos into an evidence-backed architecture map',
+        'Finds circular dependencies and hotspots across imports, calls and inheritance',
+        'Local dashboard with JSON, SVG, PNG and Mermaid export',
+        'Read-only and offline: never runs your code or writes to your project'
+      ],
+      stack: ['TypeScript', 'Node.js', 'Static analysis', 'Graphs'],
+      links: [['Source', 'https://github.com/zainkhan-bit/codemap']]
+    },
+    {
+      id: 'schoolpay', name: 'School Pay ERP', kind: 'Multi-tenant SaaS',
+      tagline: 'A whole school, from admission to bus route, in one workspace.',
+      points: [
+        'Nine roles from Super Admin to Parent, each with its own workspace',
+        'Admissions, fee collection with online payment, biometric attendance and payroll',
+        'Certificates and ID cards with public verification, live transport GPS for parents',
+        'Built on Next.js 16 server components and server actions'
+      ],
+      stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind'],
+      links: [['Live', 'https://schoolpay-erp.vercel.app'], ['Source', 'https://github.com/zainkhan-bit/schoolpay-erp']]
+    },
+    {
+      id: 'agently', name: 'Agently', kind: 'AI platform',
+      tagline: 'Build your own AI. Put it to work.',
+      points: [
+        'Multi-tenant SaaS where people create AI agents with their own instructions and knowledge',
+        'Workspaces, agent version history and one-click rollback',
+        'FastAPI backend, Next.js frontend, PostgreSQL'
+      ],
+      stack: ['Python', 'FastAPI', 'Next.js', 'PostgreSQL', 'LLMs'],
+      links: [['Live', 'https://agently-beta-lac.vercel.app'], ['Source', 'https://github.com/zainkhan-bit/Agently']]
+    },
+    {
+      id: 'urbanpulse', name: 'UrbanPulse', kind: 'Civic tech, final-year project',
+      tagline: 'Citizens report it. AI clusters it. The city fixes it.',
+      points: [
+        'Report potholes, smog, flooding or broken lights by app or WhatsApp',
+        'DBSCAN hotspot clustering, TF-IDF + Naive Bayes triage and forecasting',
+        'Officials work from a live React + Leaflet map dashboard with 6-role access control'
+      ],
+      stack: ['FastAPI', 'PostGIS', 'scikit-learn', 'Celery', 'React', 'Leaflet'],
+      links: [['Source', 'https://github.com/zainkhan-bit/UrbanPulse']]
+    },
+    {
+      id: 'saveany', name: 'SaveAny', kind: 'Web app, PWA',
+      tagline: 'Any link. Any format. Up to 8K.',
+      points: [
+        'Video and audio downloader for 1000+ sites, with no ads and no sign-up',
+        'Zero re-encoding: streams are merged by copy, so a 121 MB 1080p video is ready in about 12 s',
+        'Live speed and progress, files self-delete after 15 minutes, installable as a PWA'
+      ],
+      stack: ['Python', 'yt-dlp', 'FFmpeg', 'PWA'],
+      links: [['Source', 'https://github.com/zainkhan-bit/Saveany']]
+    }
+  ],
+
+  more: [
+    { name: 'EMS ePCR', cat: 'web', tag: 'TypeScript', href: 'https://github.com/zainkhan-bit/ems-epcr', desc: 'Offline-first patient care reports for ambulance crews, with hospital pre-arrival alerts and AI voice-to-report.' },
+    { name: 'PakRates', cat: 'tools', tag: 'Open data', href: 'https://zainkhan-bit.github.io/PakRates/', desc: "Pakistan's official petrol and diesel prices with every rupee explained. Free JSON API and CSV from OGRA data." },
+    { name: 'ConvertKaro', cat: 'tools', tag: 'PHP', href: 'https://github.com/zainkhan-bit/convertkaro', desc: '31 free file tools in plain PHP for images, PDF, Excel, CSV and JSON.' },
+    { name: 'PunchIt', cat: 'mobile', tag: 'Flutter', href: 'https://github.com/zainkhan-bit/punchit', desc: 'Restaurant order-punching POS with kitchen queue, receipts and a fully configurable owner panel.' },
+    { name: 'OLLA', cat: 'mobile', tag: 'Android, Java', href: 'https://github.com/zainkhan-bit/OLLA4.0.1', desc: 'Offline language learning app for English, Urdu and German with quizzes, text-to-speech and progress tracking.' },
+    { name: 'Dining Philosophers', cat: 'academic', tag: 'Operating systems', href: 'https://github.com/zainkhan-bit/OS-Project', desc: 'Animated deadlock and synchronization simulator showing how an OS escapes circular wait.' },
+    { name: 'Restaurant Order System', cat: 'academic', tag: 'Databases', href: 'https://github.com/zainkhan-bit/RestaurantOrderSystem', desc: 'Database design for a restaurant ordering system, built as the DBMS final project.' },
+    { name: 'School Management System', cat: 'academic', tag: 'C++', href: 'https://github.com/zainkhan-bit/SchoolManagementSystem', desc: 'Console school management system in C++ covering students, classes and records.' }
+  ],
+
+  skills: [
+    { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'Java', 'Kotlin', 'Dart', 'C++', 'PHP', 'SQL'] },
+    { group: 'Frontend', items: ['HTML & CSS', 'React', 'Next.js', 'Tailwind CSS', 'Flutter', 'JavaFX', 'Three.js'] },
+    { group: 'Backend & data', items: ['Node.js', 'FastAPI', 'PostgreSQL', 'PostGIS', 'MongoDB', 'SQLite', 'Supabase', 'Firebase', 'Redis'] },
+    { group: 'Tools & design', items: ['Git', 'GitHub Actions', 'Docker', 'Vercel', 'Cloudflare', 'Figma', 'Blender', 'Canva'] }
+  ]
+};
