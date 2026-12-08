@@ -169,11 +169,10 @@
     i.addEventListener('input', function () { if (i.closest('.field').classList.contains('invalid')) check(i); });
   });
   var submitBtn = $('button[type=submit]', form);
-  function mailtoFallback(name, email, body) {
-    window.location.href = 'mailto:' + D.profile.email + '?subject=' + encodeURIComponent('Portfolio message from ' + name) +
+  function showError(html) { status.innerHTML = html; status.className = 'form-status error'; }
+  function mailLink(name, email, body) {
+    return 'mailto:' + D.profile.email + '?subject=' + encodeURIComponent('Portfolio message from ' + name) +
       '&body=' + encodeURIComponent('From: ' + name + ' <' + email + '>\n\n' + body);
-    status.textContent = 'Your mail app should open with the message ready to send. You can also write to ' + D.profile.email + '.';
-    status.className = 'form-status success';
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -189,12 +188,19 @@
       .forEach(function (kv) { data.append(kv[0], kv[1]); });
     fetch('https://formsubmit.co/ajax/' + D.profile.email, { method: 'POST', headers: { 'Accept': 'application/json' }, body: data
     }).then(function (r) { return r.json(); }).then(function (res) {
-      if (String(res.success) !== 'true') throw new Error(res.message || 'failed');
-      status.textContent = 'Thanks, ' + name + '! Your message was sent. I’ll reply to ' + email + ' soon.';
-      status.className = 'form-status success';
-      form.reset();
+      if (String(res.success) === 'true') {
+        status.textContent = 'Thanks, ' + name + '! Your message was sent. I’ll reply to ' + email + ' soon.';
+        status.className = 'form-status success';
+        form.reset();
+      } else if (/activat/i.test(res.message || '')) {
+        showError('This form is waiting for a one-time activation by the site owner, so your message was not delivered yet. Please try again later or <a href="' + mailLink(name, email, body) + '">email me directly</a>.');
+      } else {
+        throw new Error(res.message || 'failed');
+      }
     }).catch(function () {
-      mailtoFallback(name, email, body);
+      var local = location.protocol === 'file:';
+      showError((local ? 'Messages can only be sent from the live website, not from a file opened on your computer. ' : 'The message couldn’t be sent right now. ') +
+        'You can <a href="' + mailLink(name, email, body) + '">email me directly</a> at ' + esc(D.profile.email) + '.');
     }).then(function () { submitBtn.disabled = false; submitBtn.textContent = 'Send message'; });
   });
 })();

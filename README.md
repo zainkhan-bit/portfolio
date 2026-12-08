@@ -11,7 +11,7 @@ No install or build step. Double-click `index.html` to open it in Chrome, Edge o
 - **About me**: animated portrait (blueprint drawing that scans into the photo), bio, animated stats and **Education**
 - **Skills**: grouped skill list (click a group to highlight it)
 - **Projects**: 6 featured projects with scroll-driven 3D models, plus a filterable "More projects" grid
-- **Contact**: validated contact form that delivers messages to muhammadzainkhan009@gmail.com (via FormSubmit, no server needed; falls back to the mail app), plus email, LinkedIn and GitHub links
+- **Contact**: validated contact form that delivers messages to muhammadzainkhan009@gmail.com (via FormSubmit, no server needed; works on the live website after a one-time activation), plus email, LinkedIn and GitHub links
 
 ## Interactive elements
 Sticky navigation with active-section highlighting, mobile hamburger menu, scroll progress bar,
