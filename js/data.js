@@ -6,7 +6,7 @@ window.PORTFOLIO = {
     location: 'Islamabad, Pakistan',
     tagline: 'I draft it, then I build it.',
     email: 'muhammadzainkhan009@gmail.com', // contact form messages are delivered here
-    web3formsKey: '', // free access key from web3forms.com (sent to the email above); when set, the form sends through Web3Forms
+    web3formsKey: '5876753b-b1e4-4f65-9fb6-6c3f382d7cfe', // free access key from web3forms.com (sent to the email above); when set, the form sends through Web3Forms
     github: 'https://github.com/zainkhan-bit',
     linkedin: 'https://www.linkedin.com/in/muhammad-zain-khan-251b58337/',
     behance: 'https://behance.net/zainkhan-bit',
