@@ -103,7 +103,7 @@
 
     if (!calm) {
       var ar = photo.getBoundingClientRect();
-      if (ar.top < vh && ar.bottom > 0) set(photo, '--draw', clamp((vh * 0.75 - ar.top) / (vh * 0.65)).toFixed(4));
+      if (ar.top < vh && ar.bottom > 0) set(photo, '--rise', clamp((vh * 0.75 - ar.top) / (vh * 0.65)).toFixed(4));
       tapes.forEach(function (t, i) {
         var third = t.scrollWidth / 3, dir = i ? 1 : -1;
         tapeX[i] += dir * (0.05 * dt + Math.abs(speed) * 0.5);

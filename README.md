@@ -22,12 +22,11 @@ css/style.css   styling and responsive layout (phone layout below 860px)
 js/data.js      all project, skill and process text (edit here)
 js/main.js      rendering, scroll motion, demo, filters
 js/covers.js    SVG illustrations for the project cards
-js/figure.js    the drawn half of the About portrait
 js/skills.js    skill physics
 js/contact.js   form validation and sending
 js/lib/         Matter.js and Lenis (MIT licences included)
 fonts/          Archivo variable font (Open Font License)
-img/            the portrait with its background removed
+img/            portrait.webp (hero cut-out) and about.webp (About picture)
 ```
 
 ## Accessibility
