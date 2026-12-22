@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Muhammad Zain Khan · Portfolio</title>
-  <meta name="claude:search" content="A software developer's personal portfolio. The hero is a poster-style portrait in front of a giant stretching name, and visitors can change the jacket in the photo, which recolours the whole site. Scrolling goes through an about section, a 3D laptop that builds itself, stacked illustrated project cards, an API demo, draggable skill pills and a contact form.">
+  <meta name="claude:search" content="A software developer's personal portfolio. The hero is a poster-style portrait in a black suit in front of a giant stretching name, on a dark page with orange light. Scrolling goes through an about section, a 3D laptop that builds itself, stacked illustrated project cards, an API demo, draggable skill pills and a contact form.">
   <meta name="description" content="Portfolio of Muhammad Zain Khan, software engineering student at Riphah International University building developer tools, SaaS platforms and AI products.">
   <meta name="theme-color" content="#0f0f13">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23ff5a36%22/%3E%3Cpath d=%22M8 8h16v5L14 20h10v5H8v-5l10-7H8z%22 fill=%22%230d0d10%22/%3E%3C/svg%3E">
@@ -31,9 +31,9 @@
     <!-- ===== Home ===== -->
     <header class="hero" id="home">
       <div class="stage">
-        <div class="fields" id="fields" aria-hidden="true"></div>
+        <div class="glow" aria-hidden="true"></div>
         <h1 class="name" aria-label="Muhammad Zain Khan"><span class="word" aria-hidden="true">ZAIN</span><span class="word" aria-hidden="true">KHAN</span></h1>
-        <div class="people" id="people"></div>
+        <div class="people" id="people"><img src="img/portrait.webp" width="1240" height="1057" alt="Portrait of Muhammad Zain Khan in a black suit"></div>
         <div class="hero-copy">
           <p>I'm Muhammad Zain Khan, a software engineer in Islamabad. I build developer tools, SaaS platforms and AI products.</p>
           <div class="cta">
@@ -41,9 +41,9 @@
             <a class="btn line" href="#contact">Contact me</a>
           </div>
         </div>
-        <div class="wardrobe">
-          <p id="wardrobe-label">Pick my jacket</p>
-          <div class="swatches" id="swatches" role="radiogroup" aria-labelledby="wardrobe-label"></div>
+        <div class="hero-links">
+          <a href="https://github.com/zainkhan-bit" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/muhammad-zain-khan-251b58337/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
     </header>
@@ -185,7 +185,7 @@
       <p class="clock">It's <b id="pk-time">--:--</b> in Islamabad</p>
     </div>
     <div class="foot-poster">
-      <div class="peek" id="peek" aria-hidden="true"></div>
+      <div class="peek" aria-hidden="true"><img src="img/portrait.webp" alt="" loading="lazy"></div>
       <div class="foot-name" aria-hidden="true">ZAIN KHAN</div>
     </div>
     <div class="foot-bottom">
@@ -201,6 +201,7 @@
   <script src="js/lib/three.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/covers.js"></script>
+  <script src="js/laptop-photo.js"></script>
   <script src="js/laptop.js"></script>
   <script src="js/main.js"></script>
   <script src="js/skills.js"></script>

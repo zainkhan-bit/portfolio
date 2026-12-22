@@ -12,17 +12,6 @@ window.PORTFOLIO = {
     bluesky: 'https://bsky.app/profile/zainkhan-bit'
   },
 
-  /* The wardrobe: each look dresses the portrait and recolours the whole page.
-     field = hero background, glow = optional light behind the portrait, ink = text on it, accent = highlight on dark sections,
-     foot = the big name in the footer. */
-  looks: [
-    { id: 'midnight', name: 'Midnight', field: '#0f0f13', glow: '#ff5a36', ink: '#f6f6f3', accent: '#ff6d4a', foot: '#fffdf8', suit: '#24242a', shirt: '#ecebe7' },
-    { id: 'cobalt', name: 'Cobalt', field: '#ff5a36', ink: '#0d0d10', accent: '#ff6d4a', foot: '#0d0d10', suit: '#1e42b0', shirt: '#e9e8e4' },
-    { id: 'oxblood', name: 'Oxblood', field: '#f4b6c6', ink: '#23060d', accent: '#f4b6c6', foot: '#fffdf8', suit: '#74162a', shirt: '#2a282c' },
-    { id: 'sand', name: 'Sand', field: '#0f5c4d', ink: '#f6f1e4', accent: '#5fd9b8', foot: '#fffdf8', suit: '#ba986c', shirt: '#33363c' },
-    { id: 'charcoal', name: 'Charcoal', field: '#c9ee52', ink: '#12140a', accent: '#c9ee52', foot: '#fffdf8', suit: '#20242c', shirt: '#a9a4b4' }
-  ],
-
   process: [
     { title: 'Sketch', text: 'It starts loose: a real problem, a lot of scattered ideas, and the question of who will actually use this.' },
     { title: 'Wire', text: 'The ideas get structure. Data model, API contract and screens are drawn out before the heavy code goes in.' },

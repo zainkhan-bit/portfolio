@@ -2,7 +2,7 @@
    then a solid one is printed from the ground up. window.LAPTOP.progress goes from 0 to 1. */
 (function () {
   var canvas = document.getElementById('laptop');
-  var api = window.LAPTOP = { progress: 0, visible: false, setColor: function () {} };
+  var api = window.LAPTOP = { progress: 0, visible: false };
   if (!window.THREE) return;
   var T = THREE, renderer;
   try { renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); } catch (e) { return; }
@@ -47,14 +47,14 @@
   // the screen: a tiny drawing of a page
   var sc = document.createElement('canvas'); sc.width = 1024; sc.height = 640;
   var tex = new T.CanvasTexture(sc); tex.encoding = T.sRGBEncoding;
-  function drawScreen(color) {
+  var photo = new Image();
+  function drawScreen() {
     var x = sc.getContext('2d');
-    x.fillStyle = color; x.fillRect(0, 0, 1024, 640);
+    x.fillStyle = '#ff5a36'; x.fillRect(0, 0, 1024, 640);
     x.fillStyle = '#0d0d10'; x.font = '900 210px Archivo, Arial, sans-serif'; x.textBaseline = 'top';
     x.fillText('ZAIN', 48, 90, 560); x.fillText('KHAN', 48, 280, 560);
     x.fillRect(48, 530, 230, 56);
-    x.beginPath(); x.arc(800, 300, 92, 0, 7); x.fill();
-    x.beginPath(); x.ellipse(800, 640, 190, 215, 0, Math.PI, 0); x.fill();
+    if (photo.complete && photo.naturalWidth) { var h = 560, w = h * photo.naturalWidth / photo.naturalHeight; x.drawImage(photo, 1040 - w * 0.86, 640 - h, w, h); }
     tex.needsUpdate = true;
   }
   var screen = new T.Mesh(new T.PlaneGeometry(3.46, 2.16), new T.MeshBasicMaterial({ map: tex, clippingPlanes: [plane] }));
@@ -70,7 +70,9 @@
   var dotMat = new T.PointsMaterial({ color: '#ffffff', size: 0.04, transparent: true });
   var dots = new T.Points(geo, dotMat); dots.frustumCulled = false; rig.add(dots);
 
-  api.setColor = function (accent, field) { edgeMat.color.set(accent); rim.color.set(accent); drawScreen(field); };
+  photo.onload = drawScreen; photo.src = window.LAPTOP_PHOTO || '';
+  drawScreen();
+  if (document.fonts) document.fonts.load('900 40px Archivo').then(drawScreen);
 
   var cw = 0, ch = 0;
   api.render = function (time) {

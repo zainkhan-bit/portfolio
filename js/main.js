@@ -1,4 +1,4 @@
-/* Page behaviour: renders content from data.js, dresses the page, and runs the scroll motion. */
+/* Page behaviour: renders content from data.js and runs the scroll motion. */
 (function () {
   var D = window.PORTFOLIO, root = document.documentElement;
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -38,58 +38,8 @@
   }
   tickClock(); setInterval(tickClock, 1000);
 
-  /* ---------- wardrobe: change the jacket, and the whole page with it ---------- */
-  var looks = D.looks, current = 0, fields = $('#fields'), people = $('#people'), swatches = $('#swatches');
-  function src(l) { return 'img/' + l.id + '.webp'; }
-  function jacket(l) {
-    return '<svg viewBox="0 0 58 74" aria-hidden="true"><rect width="58" height="74" fill="' + l.field + '"/><path d="M18 16 L29 24 L40 16 L44 74 H14Z" fill="' + l.shirt + '"/>' +
-      '<path d="M18 15 L6 22 V74 H27 L19 38Z M40 15 L52 22 V74 H31 L39 38Z" fill="' + l.suit + '"/><path d="M18 15 L12 36 L18 38 L16 43 L28 74 M40 15 L46 36 L40 38 L42 43 L30 74" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.4"/></svg>';
-  }
-  swatches.innerHTML = looks.map(function (l, i) { return '<button type="button" class="swatch" role="radio" aria-checked="' + !i + '" tabindex="' + (i ? -1 : 0) + '" aria-label="' + esc(l.name) + ' jacket" title="' + esc(l.name) + '">' + jacket(l) + '</button>'; }).join('');
+  /* ---------- About portrait: one photo cut into four strips that slide together ---------- */
   $('#strips').innerHTML = [0, 1, 2, 3].map(function (i) { return '<i style="--off:' + [1, -0.7, 0.5, -1][i] + ';--x:' + [0, 30, 59, 89][i] + '%"></i>'; }).join('');
-
-  function layer(l) {
-    var f = document.createElement('i'); f.style.setProperty('--c', l.field); if (l.glow) f.style.setProperty('--light', l.glow);
-    var p = document.createElement('div'); p.innerHTML = '<img src="' + src(l) + '" width="1240" height="1057" alt="Portrait of Muhammad Zain Khan in a ' + l.name.toLowerCase() + ' jacket">';
-    return [f, p];
-  }
-  function paint(l) {
-    root.style.setProperty('--field', l.field); root.style.setProperty('--glow', l.glow || 'transparent'); root.style.setProperty('--on-field', l.ink); root.style.setProperty('--accent', l.accent); root.style.setProperty('--foot', l.foot); $('.skills').style.setProperty('--hit', l.glow ? l.accent : 'var(--snow)');
-    $('meta[name=theme-color]').content = l.field;
-    $('#peek').innerHTML = '<img src="' + src(l) + '" alt="">';
-    // each strip of the About portrait wears a different jacket, starting with the current one
-    $$('#strips i').forEach(function (s, i) { var k = looks[(looks.indexOf(l) + i) % looks.length]; s.style.setProperty('--c', k.glow ? '#fffdf8' : k.field); s.style.backgroundImage = 'url("' + src(k) + '")'; });
-    window.LAPTOP.setColor(l.accent, l.glow || l.field);
-  }
-  function wear(i, x, y) {
-    if (i === current) return;
-    current = i;
-    var l = looks[i], pair = layer(l), img = $('img', pair[1]);
-    $$('.swatch').forEach(function (b, n) { b.setAttribute('aria-checked', String(n === i)); b.tabIndex = n === i ? 0 : -1; });
-    function show() {
-      if (current !== i) return;
-      fields.appendChild(pair[0]); people.appendChild(pair[1]); paint(l);
-      // once the new layer covers the stage, drop everything beneath it
-      function tidy() { pair.forEach(function (el) { while (el.previousSibling) el.parentNode.removeChild(el.previousSibling); }); }
-      if (calm || !pair[0].animate) return tidy();
-      var r = Math.hypot(window.innerWidth, window.innerHeight), opt = { duration: 950, easing: 'cubic-bezier(.6,0,.2,1)' };
-      pair.forEach(function (el) { el.animate([{ clipPath: 'circle(0px at ' + x + 'px ' + y + 'px)' }, { clipPath: 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)' }], opt); });
-      setTimeout(tidy, 960);
-    }
-    if (img.decode) img.decode().then(show, show); else show();
-  }
-  var first = layer(looks[0]); first[1].className = 'enter'; fields.appendChild(first[0]); people.appendChild(first[1]); paint(looks[0]);
-  swatches.addEventListener('click', function (e) {
-    var b = e.target.closest('.swatch'); if (!b) return;
-    var r = b.getBoundingClientRect(), s = $('.stage').getBoundingClientRect();
-    wear($$('.swatch').indexOf(b), r.left + r.width / 2 - s.left, r.top + r.height / 2 - s.top);
-  });
-  swatches.addEventListener('keydown', function (e) {
-    var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
-    e.preventDefault(); var b = $$('.swatch')[(current + d + looks.length) % looks.length]; b.focus(); b.click();
-  });
-  window.addEventListener('load', function () { looks.forEach(function (l) { new Image().src = src(l); }); });
-  if (document.fonts) document.fonts.load('900 40px Archivo').then(function () { var l = looks[current]; window.LAPTOP.setColor(l.accent, l.glow || l.field); });
 
   /* ---------- smooth scroll and menu ---------- */
   var lenis = !calm && window.Lenis ? new Lenis({ lerp: 0.11, anchors: false }) : null;
