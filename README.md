@@ -8,7 +8,7 @@ The contact form can only send from the live website, not from a file on your co
 
 ## Sections
 - **Home**: portrait in front of a giant name that stretches near the mouse
-- **About**: large portrait beside a card with bio, education and work
+- **About**: portrait photo that continues as a line drawing, beside a card with bio, education and work
 - **Process**: floating project windows go from sketch to wireframe to finished as you scroll
 - **Projects**: six illustrated project cards that stack, a "Try to break this API" demo, and a filterable list
 - **Skills**: a pile of skills with real physics; drag them, or pick a group to find it (Matter.js)
@@ -22,6 +22,7 @@ css/style.css   styling and responsive layout (phone layout below 860px)
 js/data.js      all project, skill and process text (edit here)
 js/main.js      rendering, scroll motion, demo, filters
 js/covers.js    SVG illustrations for the project cards
+js/figure.js    the drawn half of the About portrait
 js/skills.js    skill physics
 js/contact.js   form validation and sending
 js/lib/         Matter.js and Lenis (MIT licences included)
