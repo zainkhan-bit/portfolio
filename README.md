@@ -8,7 +8,7 @@ The contact form can only send from the live website, not from a file on your co
 
 ## Sections
 - **Home**: portrait in front of a giant name that stretches near the mouse
-- **About**: portrait in four sliding strips, bio that lights up as you read, education and work
+- **About**: large portrait beside a card with bio, education and work
 - **Process**: floating project windows go from sketch to wireframe to finished as you scroll
 - **Projects**: six illustrated project cards that stack, a "Try to break this API" demo, and a filterable list
 - **Skills**: a pile of skills with real physics; drag them, or pick a group to find it (Matter.js)
