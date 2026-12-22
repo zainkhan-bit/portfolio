@@ -4,7 +4,6 @@ window.PORTFOLIO = {
     name: 'Muhammad Zain Khan',
     role: 'Software Engineer',
     location: 'Islamabad, Pakistan',
-    tagline: 'I draft it, then I build it.',
     email: 'muhammadzainkhan009@gmail.com', // contact form messages are delivered here
     web3formsKey: '5876753b-b1e4-4f65-9fb6-6c3f382d7cfe', // free access key from web3forms.com (sent to the email above); when set, the form sends through Web3Forms
     github: 'https://github.com/zainkhan-bit',
@@ -13,9 +12,33 @@ window.PORTFOLIO = {
     bluesky: 'https://bsky.app/profile/zainkhan-bit'
   },
 
+  /* The wardrobe: each look dresses the portrait and recolours the whole page.
+     field = hero background, ink = text on it, accent = highlight on dark sections,
+     foot = the big name in the footer. */
+  looks: [
+    { id: 'cobalt', name: 'Cobalt', field: '#ff5a36', ink: '#0d0d10', accent: '#ff6d4a', foot: '#0d0d10', suit: '#1e42b0', shirt: '#e9e8e4' },
+    { id: 'oxblood', name: 'Oxblood', field: '#f4b6c6', ink: '#23060d', accent: '#f4b6c6', foot: '#fffdf8', suit: '#74162a', shirt: '#2a282c' },
+    { id: 'sand', name: 'Sand', field: '#0f5c4d', ink: '#f6f1e4', accent: '#5fd9b8', foot: '#fffdf8', suit: '#ba986c', shirt: '#33363c' },
+    { id: 'charcoal', name: 'Charcoal', field: '#c9ee52', ink: '#12140a', accent: '#c9ee52', foot: '#fffdf8', suit: '#20242c', shirt: '#a9a4b4' }
+  ],
+
+  process: [
+    { title: 'Imagine', text: 'It starts loose: a real problem, a lot of scattered ideas, and the question of who will actually use this.' },
+    { title: 'Engineer', text: 'The ideas get structure. Data model, API contract and screens are drawn out before the heavy code goes in.' },
+    { title: 'Ship', text: 'Then it becomes a thing you can open. Deployed, documented and tested by people who are not me.' }
+  ],
+
+  /* Try-it demo: a small illustration of what ContractGuard reports. */
+  demo: [
+    { label: 'Remove phone from the response', level: 2, line: 'phone', why: 'Every client that reads phone stops working.' },
+    { label: 'Make the term parameter required', level: 2, line: 'term', why: 'Requests that never sent term are now rejected.' },
+    { label: 'Add a new status value', level: 1, line: 'status', why: 'Fine for some clients, a crash for those that only know the old values.' },
+    { label: 'Add an optional photoUrl field', level: 0, line: 'photoUrl', why: 'Existing clients simply ignore it.' }
+  ],
+
   featured: [
     {
-      id: 'contractguard', name: 'ContractGuard', kind: 'Developer tooling',
+      id: 'contractguard', bg: '#f2f0ea', ink: '#0d0d10', name: 'ContractGuard', kind: 'Developer tooling',
       tagline: 'Catches breaking API changes before your clients do.',
       points: [
         'Compares two OpenAPI specs and classifies every change under a named compatibility perspective',
@@ -27,7 +50,7 @@ window.PORTFOLIO = {
       links: [['Docs', 'https://zainkhan-bit.github.io/ContractGuard/'], ['Source', 'https://github.com/zainkhan-bit/ContractGuard']]
     },
     {
-      id: 'codemap', name: 'CodeMap', kind: 'Developer tooling',
+      id: 'codemap', bg: '#2036c9', ink: '#f4f5ff', name: 'CodeMap', kind: 'Developer tooling',
       tagline: 'See how your codebase is really wired, in one command.',
       points: [
         'Scans JS, TS and Python repos into an evidence-backed architecture map',
@@ -39,7 +62,7 @@ window.PORTFOLIO = {
       links: [['Source', 'https://github.com/zainkhan-bit/codemap']]
     },
     {
-      id: 'schoolpay', name: 'School Pay ERP', kind: 'Multi-tenant SaaS',
+      id: 'schoolpay', bg: '#ffcf3d', ink: '#17130a', name: 'School Pay ERP', kind: 'Multi-tenant SaaS',
       tagline: 'A whole school, from admission to bus route, in one workspace.',
       points: [
         'Nine roles from Super Admin to Parent, each with its own workspace',
@@ -51,7 +74,7 @@ window.PORTFOLIO = {
       links: [['Live', 'https://schoolpay-erp.vercel.app'], ['Source', 'https://github.com/zainkhan-bit/schoolpay-erp']]
     },
     {
-      id: 'agently', name: 'Agently', kind: 'AI platform',
+      id: 'agently', bg: '#bba8ff', ink: '#150f2b', name: 'Agently', kind: 'AI platform',
       tagline: 'Build your own AI. Put it to work.',
       points: [
         'Multi-tenant SaaS where people create AI agents with their own instructions and knowledge',
@@ -62,7 +85,7 @@ window.PORTFOLIO = {
       links: [['Live', 'https://agently-beta-lac.vercel.app'], ['Source', 'https://github.com/zainkhan-bit/Agently']]
     },
     {
-      id: 'urbanpulse', name: 'UrbanPulse', kind: 'Civic tech, final-year project',
+      id: 'urbanpulse', bg: '#0f5c4d', ink: '#f3f4e6', name: 'UrbanPulse', kind: 'Civic tech, final-year project',
       tagline: 'Citizens report it. AI clusters it. The city fixes it.',
       points: [
         'Report potholes, smog, flooding or broken lights by app or WhatsApp',
@@ -73,7 +96,7 @@ window.PORTFOLIO = {
       links: [['Source', 'https://github.com/zainkhan-bit/UrbanPulse']]
     },
     {
-      id: 'saveany', name: 'SaveAny', kind: 'Web app, PWA',
+      id: 'saveany', bg: '#ff5a36', ink: '#14090a', name: 'SaveAny', kind: 'Web app, PWA',
       tagline: 'Any link. Any format. Up to 8K.',
       points: [
         'Video and audio downloader for 1000+ sites, with no ads and no sign-up',
