@@ -49,17 +49,17 @@
   $('#strips').innerHTML = [0, 1, 2, 3].map(function (i) { return '<i style="--off:' + [1, -0.7, 0.5, -1][i] + ';--x:' + [0, 30, 59, 89][i] + '%"></i>'; }).join('');
 
   function layer(l) {
-    var f = document.createElement('i'); f.style.setProperty('--c', l.field);
+    var f = document.createElement('i'); f.style.setProperty('--c', l.field); if (l.glow) f.style.setProperty('--light', l.glow);
     var p = document.createElement('div'); p.innerHTML = '<img src="' + src(l) + '" width="1240" height="1057" alt="Portrait of Muhammad Zain Khan in a ' + l.name.toLowerCase() + ' jacket">';
     return [f, p];
   }
   function paint(l) {
-    root.style.setProperty('--field', l.field); root.style.setProperty('--on-field', l.ink); root.style.setProperty('--accent', l.accent); root.style.setProperty('--foot', l.foot);
+    root.style.setProperty('--field', l.field); root.style.setProperty('--glow', l.glow || 'transparent'); root.style.setProperty('--on-field', l.ink); root.style.setProperty('--accent', l.accent); root.style.setProperty('--foot', l.foot); $('.skills').style.setProperty('--hit', l.glow ? l.accent : 'var(--snow)');
     $('meta[name=theme-color]').content = l.field;
     $('#peek').innerHTML = '<img src="' + src(l) + '" alt="">';
     // each strip of the About portrait wears a different jacket, starting with the current one
-    $$('#strips i').forEach(function (s, i) { var k = looks[(looks.indexOf(l) + i) % looks.length]; s.style.setProperty('--c', k.field); s.style.backgroundImage = 'url("' + src(k) + '")'; });
-    window.LAPTOP.setColor(l.accent, l.field);
+    $$('#strips i').forEach(function (s, i) { var k = looks[(looks.indexOf(l) + i) % looks.length]; s.style.setProperty('--c', k.glow ? '#fffdf8' : k.field); s.style.backgroundImage = 'url("' + src(k) + '")'; });
+    window.LAPTOP.setColor(l.accent, l.glow || l.field);
   }
   function wear(i, x, y) {
     if (i === current) return;
@@ -89,7 +89,7 @@
     e.preventDefault(); var b = $$('.swatch')[(current + d + looks.length) % looks.length]; b.focus(); b.click();
   });
   window.addEventListener('load', function () { looks.forEach(function (l) { new Image().src = src(l); }); });
-  if (document.fonts) document.fonts.load('900 40px Archivo').then(function () { var l = looks[current]; window.LAPTOP.setColor(l.accent, l.field); });
+  if (document.fonts) document.fonts.load('900 40px Archivo').then(function () { var l = looks[current]; window.LAPTOP.setColor(l.accent, l.glow || l.field); });
 
   /* ---------- smooth scroll and menu ---------- */
   var lenis = !calm && window.Lenis ? new Lenis({ lerp: 0.11, anchors: false }) : null;

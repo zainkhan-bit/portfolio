@@ -9,7 +9,7 @@ The contact form can only send from the live website, not from a file on your co
 
 ## Sections
 - **Home**: portrait in front of a giant name that stretches near the mouse, and the jacket picker
-- **About**: portrait in four outfits, bio that lights up as you read, education and work
+- **About**: portrait in several outfits, bio that lights up as you read, education and work
 - **Process**: loose particles become a wireframe laptop, then a solid one, as you scroll (Three.js)
 - **Projects**: six illustrated project cards that stack, a "Try to break this API" demo, and a filterable list
 - **Skills**: a pile of skills with real physics; drag them, or pick a group to find it (Matter.js)
@@ -28,7 +28,7 @@ js/skills.js    skill physics
 js/contact.js   form validation and sending
 js/lib/         Three.js, Matter.js and Lenis (MIT licences included)
 fonts/          Archivo variable font (Open Font License)
-img/            the portrait with its background removed, in four outfits
+img/            the portrait with its background removed, in five outfits
 ```
 
 ## Accessibility
