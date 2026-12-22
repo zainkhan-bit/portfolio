@@ -13,9 +13,9 @@ window.PORTFOLIO = {
   },
 
   process: [
-    { title: 'Sketch', text: 'It starts loose: a real problem, a lot of scattered ideas, and the question of who will actually use this.' },
-    { title: 'Wire', text: 'The ideas get structure. Data model, API contract and screens are drawn out before the heavy code goes in.' },
-    { title: 'Ship', text: 'Then it becomes a thing you can open. Deployed, documented and tested by people who are not me.' }
+    { title: 'Sketch', text: 'Start loose. A real problem, scattered ideas, and who will actually use this.' },
+    { title: 'Wire', text: 'Give it structure. Data model, API contract and screens before the heavy code.' },
+    { title: 'Ship', text: 'Make it a thing you can open. Deployed, documented and tested.' }
   ],
 
   /* Try-it demo: a small illustration of what ContractGuard reports. */

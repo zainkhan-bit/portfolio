@@ -13,7 +13,18 @@
   $$('.word').forEach(function (w, n) {
     w.innerHTML = w.textContent.split('').map(function (c, i) { return '<span style="--i:' + (n * 4 + i) + '">' + c + '</span>'; }).join('');
   });
-  $('#steps').innerHTML = D.process.map(function (s, i) { return '<li' + (i ? '' : ' class="on"') + '><h2>' + esc(s.title) + '</h2><p><span>' + esc(s.text) + '</span></p></li>'; }).join('');
+  $('#steps').innerHTML = D.process.map(function (s, i) {
+    return '<li' + (i ? '' : ' class="on"') + '><h2 aria-label="' + esc(s.title) + '">' + s.title.toUpperCase().split('').map(function (c, n) { return '<span aria-hidden="true" style="--i:' + n + '">' + c + '</span>'; }).join('') + '</h2><p>' + esc(s.text) + '</p></li>';
+  }).join('');
+  // floating scene: glossy balls and project windows; depth sets how far each one moves
+  var balls = [['b1', 60], ['b2', -26], ['b3', 34], ['b4', 80], ['b5', -44]];
+  var windows = [['w1', 'codemap', 46], ['w2', 'me', -34], ['w3', 'urbanpulse', 26], ['w4', 'schoolpay', -58]];
+  var skeleton = '<svg class="wire" viewBox="0 0 320 220" preserveAspectRatio="none"><path pathLength="1" d="M14 16H110V40H14Z"/><path pathLength="1" d="M14 58H180V204H14Z"/><path pathLength="1" d="M14 58L180 204M180 58L14 204"/><path pathLength="1" d="M198 58H306V120H198Z"/><path pathLength="1" d="M198 138H306M198 160H306M198 182H270"/><path pathLength="1" d="M230 28H306"/></svg>';
+  $('#floaters').innerHTML = balls.map(function (b) { return '<i class="ball ' + b[0] + '" data-depth="' + b[1] + '"></i>'; }).join('') + windows.map(function (w) {
+    var p = D.featured.filter(function (f) { return f.id === w[1]; })[0];
+    var screen = p ? window.COVERS[p.id]() : '<b>ZAIN<br>KHAN</b><img src="img/portrait.webp" alt="">';
+    return '<div class="float ' + w[0] + '" data-depth="' + w[2] + '"><div class="win' + (p ? '' : ' me') + '" style="--card:' + (p ? p.bg : '#ff5a36') + ';color:' + (p ? p.ink : '#0d0d10') + '"><header><i></i><i></i><i></i><span>' + (p ? esc(p.name) : 'Portfolio') + '</span></header><div class="screen">' + skeleton + '<div class="real">' + screen + '</div></div></div></div>';
+  }).join('');
   $('#featured').innerHTML = D.featured.map(function (p, i) {
     return '<article class="card" id="' + p.id + '" style="--bg:' + p.bg + ';--fg:' + p.ink + ';--n:' + i + '"><div class="card-text">' +
       '<p class="kind">' + esc(p.kind) + '</p><h3>' + esc(p.name) + '</h3><p class="tagline">' + esc(p.tagline) + '</p>' +
@@ -63,7 +74,7 @@
 
   /* ---------- scroll motion ---------- */
   var hero = $('.hero'), stage = $('.stage'), letters = $$('.word span'), strips = $('#strips'), read = $('#read'), words = $$('span', read);
-  var tapes = [$('#tape-a'), $('#tape-b')], tapeX = [0, 0], proc = $('.process'), steps = $$('#steps li'), cards = $$('.card'), foot = $('.foot-poster'), stretch = $$('.stretch');
+  var tapes = [$('#tape-a'), $('#tape-b')], tapeX = [0, 0], proc = $('.process'), build = $('#build'), steps = $$('#steps li'), floats = $$('[data-depth]').map(function (el) { return { el: el, d: +el.getAttribute('data-depth') }; }), lean = { x: 0, y: 0 }, cards = $$('.card'), foot = $('.foot-poster'), stretch = $$('.stretch');
   var spy = ['home', 'about', 'projects', 'skills', 'contact'].map(function (id) { return document.getElementById(id); }), links = $$('.nav-links a');
   var mouse = { x: -1, y: 0 }, widths = letters.map(function () { return 70; }), lastY = window.scrollY, speed = 0, lastT = 0;
   window.addEventListener('pointermove', function (e) { if (fine) { mouse.x = e.clientX; mouse.y = e.clientY; } });
@@ -118,13 +129,22 @@
       if (fr.top < vh) set(foot, '--fp', clamp((vh - fr.top) / fr.height).toFixed(4));
     }
 
-    // process: scroll position drives the 3D build
+    // process: scrolling takes the windows from sketch to wireframe to finished
     var pr = proc.getBoundingClientRect();
     if (pr.top < vh && pr.bottom > 0) {
-      var pp = clamp(-pr.top / Math.max(1, pr.height - vh)), on = pp < 0.34 ? 0 : pp < 0.68 ? 1 : 2;
-      window.LAPTOP.progress = pp;
-      steps.forEach(function (s, i) { s.classList.toggle('on', i === on); });
-      if (window.LAPTOP.render) window.LAPTOP.render(calm ? 0 : now / 1000);
+      var pp = clamp(-pr.top / Math.max(1, pr.height - vh)), on = pp < 0.33 ? 0 : pp < 0.66 ? 1 : 2;
+      set(build, '--t', pp.toFixed(4));
+      set(build, '--wire', clamp((pp - 0.1) / 0.4).toFixed(3));
+      set(build, '--real', clamp((pp - 0.66) / 0.18).toFixed(3));
+      steps.forEach(function (s, i) { s.classList.toggle('on', i === on); s.classList.toggle('past', i < on); });
+      if (!calm) {
+        lean.x += ((mouse.x >= 0 ? mouse.x / vw - 0.5 : 0) - lean.x) * 0.06; lean.y += ((mouse.x >= 0 ? mouse.y / vh - 0.5 : 0) - lean.y) * 0.06;
+        var travel = (vh - pr.top) / (pr.height + vh) - 0.5;
+        floats.forEach(function (f, i) {
+          var k = phone ? 0.5 : 1;
+          f.el.style.transform = 'translate3d(' + (-lean.x * f.d * k).toFixed(1) + 'px,' + ((-lean.y * f.d - travel * f.d * 4) * k + Math.sin(now / 1500 + i * 1.3) * 8).toFixed(1) + 'px,0)';
+        });
+      }
     }
 
     var id = 'home';

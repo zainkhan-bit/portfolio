@@ -9,7 +9,7 @@ The contact form can only send from the live website, not from a file on your co
 ## Sections
 - **Home**: portrait in front of a giant name that stretches near the mouse
 - **About**: portrait in four sliding strips, bio that lights up as you read, education and work
-- **Process**: loose particles become a wireframe laptop, then a solid one, as you scroll (Three.js)
+- **Process**: floating project windows go from sketch to wireframe to finished as you scroll
 - **Projects**: six illustrated project cards that stack, a "Try to break this API" demo, and a filterable list
 - **Skills**: a pile of skills with real physics; drag them, or pick a group to find it (Matter.js)
 - **Contact**: validated form that delivers by email through Web3Forms, plus direct links
@@ -22,11 +22,9 @@ css/style.css   styling and responsive layout (phone layout below 860px)
 js/data.js      all project, skill and process text (edit here)
 js/main.js      rendering, scroll motion, demo, filters
 js/covers.js    SVG illustrations for the project cards
-js/laptop.js    3D laptop
-js/laptop-photo.js  the portrait on the laptop screen
 js/skills.js    skill physics
 js/contact.js   form validation and sending
-js/lib/         Three.js, Matter.js and Lenis (MIT licences included)
+js/lib/         Matter.js and Lenis (MIT licences included)
 fonts/          Archivo variable font (Open Font License)
 img/            the portrait with its background removed
 ```
