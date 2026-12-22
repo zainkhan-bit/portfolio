@@ -4,7 +4,6 @@ window.PORTFOLIO = {
     name: 'Muhammad Zain Khan',
     role: 'Software Engineer',
     location: 'Islamabad, Pakistan',
-    tagline: 'I draft it, then I build it.',
     email: 'muhammadzainkhan009@gmail.com', // contact form messages are delivered here
     web3formsKey: '5876753b-b1e4-4f65-9fb6-6c3f382d7cfe', // free access key from web3forms.com (sent to the email above); when set, the form sends through Web3Forms
     github: 'https://github.com/zainkhan-bit',
@@ -13,9 +12,23 @@ window.PORTFOLIO = {
     bluesky: 'https://bsky.app/profile/zainkhan-bit'
   },
 
+  process: [
+    { title: 'Sketch', text: 'Start loose. A real problem, scattered ideas, and who will actually use this.' },
+    { title: 'Wire', text: 'Give it structure. Data model, API contract and screens before the heavy code.' },
+    { title: 'Ship', text: 'Make it a thing you can open. Deployed, documented and tested.' }
+  ],
+
+  /* Try-it demo: a small illustration of what ContractGuard reports. */
+  demo: [
+    { label: 'Remove phone from the response', level: 2, line: 'phone', why: 'Every client that reads phone stops working.' },
+    { label: 'Make the term parameter required', level: 2, line: 'term', why: 'Requests that never sent term are now rejected.' },
+    { label: 'Add a new status value', level: 1, line: 'status', why: 'Fine for some clients, a crash for those that only know the old values.' },
+    { label: 'Add an optional photoUrl field', level: 0, line: 'photoUrl', why: 'Existing clients simply ignore it.' }
+  ],
+
   featured: [
     {
-      id: 'contractguard', name: 'ContractGuard', kind: 'Developer tooling',
+      id: 'contractguard', bg: '#f2f0ea', ink: '#0d0d10', name: 'ContractGuard', kind: 'Developer tooling',
       tagline: 'Catches breaking API changes before your clients do.',
       points: [
         'Compares two OpenAPI specs and classifies every change under a named compatibility perspective',
@@ -27,7 +40,7 @@ window.PORTFOLIO = {
       links: [['Docs', 'https://zainkhan-bit.github.io/ContractGuard/'], ['Source', 'https://github.com/zainkhan-bit/ContractGuard']]
     },
     {
-      id: 'codemap', name: 'CodeMap', kind: 'Developer tooling',
+      id: 'codemap', bg: '#2036c9', ink: '#f4f5ff', name: 'CodeMap', kind: 'Developer tooling',
       tagline: 'See how your codebase is really wired, in one command.',
       points: [
         'Scans JS, TS and Python repos into an evidence-backed architecture map',
@@ -39,7 +52,7 @@ window.PORTFOLIO = {
       links: [['Source', 'https://github.com/zainkhan-bit/codemap']]
     },
     {
-      id: 'schoolpay', name: 'School Pay ERP', kind: 'Multi-tenant SaaS',
+      id: 'schoolpay', bg: '#ffcf3d', ink: '#17130a', name: 'School Pay ERP', kind: 'Multi-tenant SaaS',
       tagline: 'A whole school, from admission to bus route, in one workspace.',
       points: [
         'Nine roles from Super Admin to Parent, each with its own workspace',
@@ -51,7 +64,7 @@ window.PORTFOLIO = {
       links: [['Live', 'https://schoolpay-erp.vercel.app'], ['Source', 'https://github.com/zainkhan-bit/schoolpay-erp']]
     },
     {
-      id: 'agently', name: 'Agently', kind: 'AI platform',
+      id: 'agently', bg: '#bba8ff', ink: '#150f2b', name: 'Agently', kind: 'AI platform',
       tagline: 'Build your own AI. Put it to work.',
       points: [
         'Multi-tenant SaaS where people create AI agents with their own instructions and knowledge',
@@ -62,7 +75,7 @@ window.PORTFOLIO = {
       links: [['Live', 'https://agently-beta-lac.vercel.app'], ['Source', 'https://github.com/zainkhan-bit/Agently']]
     },
     {
-      id: 'urbanpulse', name: 'UrbanPulse', kind: 'Civic tech, final-year project',
+      id: 'urbanpulse', bg: '#0f5c4d', ink: '#f3f4e6', name: 'UrbanPulse', kind: 'Civic tech, final-year project',
       tagline: 'Citizens report it. AI clusters it. The city fixes it.',
       points: [
         'Report potholes, smog, flooding or broken lights by app or WhatsApp',
@@ -73,7 +86,7 @@ window.PORTFOLIO = {
       links: [['Source', 'https://github.com/zainkhan-bit/UrbanPulse']]
     },
     {
-      id: 'saveany', name: 'SaveAny', kind: 'Web app, PWA',
+      id: 'saveany', bg: '#ff5a36', ink: '#14090a', name: 'SaveAny', kind: 'Web app, PWA',
       tagline: 'Any link. Any format. Up to 8K.',
       points: [
         'Video and audio downloader for 1000+ sites, with no ads and no sign-up',
